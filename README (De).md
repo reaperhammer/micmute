@@ -6,7 +6,7 @@
 
 MicMute 2 ist ein extrem leichtgewichtiges (~113 KB) Windows-System-Tray-Tool ohne externe Abhängigkeiten, mit dem sich das Mikrofon blitzschnell und absolut Anti-Cheat-sicher stummschalten oder aktivieren lässt. Es bietet ein modernes **Windows 11 Fluent Control Center**, direkte 2-Wege-Synchronisierung mit Windows Core Audio, globale Hotkeys und optionales akustisches Feedback.
 
-![mic-on-off](https://github.com/user-attachments/assets/5277a8af-3598-4b3c-a46c-df598fce5b6c)
+![MicMute 2 Tray-Icon](assets/tray-icon.png)
 
 ---
 

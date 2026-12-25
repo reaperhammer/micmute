@@ -6,7 +6,7 @@
 
 MicMute 2 is a lightweight (~113 KB), zero-dependency Windows system tray utility for instant, anti-cheat-safe microphone control. It features a modern **Windows 11 Fluent Control Center**, live 2-way synchronization with Windows Core Audio, configurable global hotkeys, and optional audio feedback cues.
 
-<img width="366" height="122" alt="Tray Icon" src="https://github.com/user-attachments/assets/77b65a60-e687-4b6f-84f0-29c0e3754cc3" />
+![MicMute 2 Tray Icon](assets/tray-icon.png)
 
 ---
 
