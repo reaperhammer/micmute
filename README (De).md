@@ -1,111 +1,90 @@
 # MicMute 2
 
-**Version:** v2.1.2  
-**Letzte Änderung:** 24.05.2026  
-**Autoren:** 
-- AveYo (Original, nicht mehr auf Github verfügbar)
-- rjcncpt (Verbesserungen)
-- reaperhammer (Core Audio-Integration & Anti-Cheat-Sicherheit)
+**Version:** v2.2.0  
+**Letzte Änderung:** 26.12.2026  
+**Autoren:**  
+- **AveYo** (Originalkonzept, nicht mehr auf GitHub verfügbar)  
+- **rjcncpt** (Einstellungen & Hotkey-Verbesserungen)  
+- **reaperhammer** (Core Audio WASAPI-Engine, Windows 11 Fluent Control Center GUI, 2-Wege-Windows-Synchronisierung & Sound-Feedback)
 
-MicMute ist ein kleines Windows-Tool, das es ermöglicht, das Mikrofon per System-Tray-Icon schnell stummzuschalten oder zu aktivieren. Es zeigt den aktuellen Mikrofonzustand (an/aus) über ein Tray-Icon an und speichert diesen Zustand in einer Konfigurationsdatei.
+MicMute 2 ist ein extrem leichtgewichtiges (~113 KB) Windows-System-Tray-Tool ohne externe Abhängigkeiten, mit dem sich das Mikrofon blitzschnell und absolut Anti-Cheat-sicher stummschalten oder aktivieren lässt. Es bietet ein modernes **Windows 11 Fluent Control Center**, direkte 2-Wege-Synchronisierung mit Windows Core Audio, globale Hotkeys und optionales akustisches Feedback.
 
 ![mic-on-off](https://github.com/user-attachments/assets/5277a8af-3598-4b3c-a46c-df598fce5b6c)
 
 ---
 
 ## Funktionen
-- **System-Tray-Icon**: Zeigt an, ob das Mikrofon eingeschaltet oder stummgeschaltet ist
-- **Core Audio Integration**: Schaltet das Systemmikrofon direkt über die Windows Core Audio API (WASAPI) stumm/aktiv, statt Fensternachrichten zu senden. Absolut sicher in Kombination mit Anti-Cheat-Systemen und voll kompatibel mit modernen Apps wie dem Windows 11 Audiorecorder.
-- **Flexibles Klick-Verhalten**: Wähle zwischen Einfachklick oder Doppelklick zum Umschalten des Mikrofons
-- **Mehrsprachigkeit**: Deutsch und Englisch mit Live-Sprachwechsel in den Einstellungen
-- **Globaler Hotkey**: Programmweit über eine definierbare Tastenkombination
-- **Default-State beim Start**: Option zum automatischen Setzen des Mikrofonzustandes beim Programmstart
-- **Automatische Zustandsspeicherung**: Der Mikrofonzustand und Einstellungen werden in einer Konfigurationsdatei gespeichert
-- **Kontextmenü**: Rechtsklick für zusätzliche Optionen (Mute/Unmute, Einstellungen, Beenden)
-- **Sound-Feedback**: Optionale `mic_on.wav` / `mic_off.wav` im Programmverzeichnis aktivieren akustische Rückmeldungen beim Umschalten. Details zur Erstellung und Lizenzierung finden sich unter [Sound-Feedback](#sound-feedback).
-
-<img width="446" height="518" alt="image" src="https://github.com/user-attachments/assets/f731d14e-5d72-4672-9205-720ad44d1f86" />
-
+- **Windows 11 Fluent Control Center & Modernes Tray-Menü**: Dunkles, helles und automatisches System-Design mit abgerundeten Karten, sofort wirksamen Schaltern, High-DPI-Skalierung und einer **Live-Mikrofon-Statuskarte** inklusive Gerätename und Echtzeit-Eingangspegelanzeige (nur bei geöffnetem Fenster aktiv — 0 % CPU-Last im Hintergrund).
+- **Anti-Cheat-sichere Core Audio (WASAPI) Integration**: Schaltet Mikrofone direkt auf Betriebssystemebene stumm/aktiv, statt Fensternachrichten (`WM_APPCOMMAND`) zu senden — 100 % sicher mit Kernel-Anti-Cheat-Systemen und voll kompatibel mit modernen Windows-11-Apps.
+- **Flexible Mikrofon-Auswahl**: Steuert wahlweise das **Standardmikrofon (System + Kommunikation)** gemeinsam (hält Spiele sowie Discord/Teams synchron), **Alle aktiven Mikrofone** gleichzeitig oder ein **gezielt ausgewähltes Mikrofon**.
+- **Live-2-Wege-Synchronisierung mit Windows**: Externe Änderungen (z. B. über `Win+Alt+K`, die Windows-Soundeinstellungen, Headset-Tasten oder beim An-/Abstecken von USB-/Bluetooth-Mikrofonen) aktualisieren Tray-Icon und Control Center sofort.
+- **Globaler Hotkey mit Wiederholschutz & Konflikterkennung**: Unterstützt `F1`–`F24` (Standard: `F13`) sowie `Ctrl` / `Shift` / `Alt`-Kombinationen mit `MOD_NOREPEAT` (kein versehentliches Dauer-Umschalten beim Halten der Taste) und warnt direkt, falls eine andere App die Kombination bereits belegt.
+- **Sound-Feedback-Schalter & Vorschau**: Optionale `mic_on.wav` / `mic_off.wav` Signaltöne mit Schalter und **▶ Test**-Button direkt im Control Center (kein ungewollter Ton beim Programmstart).
+- **Autostart mit Windows & Einzelinstanz-Schutz**: Optionaler Start bei der Windows-Anmeldung (nutzt `HKCU\...\Run` im Standardmodus bzw. automatisch eine geplante Aufgabe mit höchsten Rechten, wenn MicMute als Administrator läuft). Ein erneuter Start von `MicMute2.exe` öffnet direkt das Control Center der laufenden Instanz.
+- **Flexibles Klick-Verhalten & Live-Sprachwechsel**: Einfach- oder Doppelklick auf das Tray-Icon zum Umschalten (Mittelklick öffnet das Control Center) sowie sofortiger Wechsel zwischen **Deutsch** und **Englisch**.
 
 ---
 
 ## Voraussetzungen
-- Windows (getestet unter Windows 10/11; kompatibel ab Windows Vista)
-- .NET Framework 4.0 oder höher
-- Zwei Icon-Dateien: `mic_on.ico` und `mic_off.ico` (müssen im gleichen Verzeichnis wie die ausführbare Datei liegen)
+- Windows 10 oder Windows 11 (getestet unter Windows 11 25H2; kompatibel ab Windows 7)
+- Integriertes .NET Framework 4.x (unter Windows 10/11 bereits vorinstalliert — kein `.NET SDK` erforderlich)
+- Optional im selben Ordner wie `MicMute2.exe`:
+  - `mic_on.ico` und `mic_off.ico` (Multi-Resolution Tray-Icons; falls nicht vorhanden, erzeugt MicMute automatisch scharfe Vektor-Fallback-Icons)
+  - `mic_on.wav` und `mic_off.wav` für akustisches Feedback (siehe [Sound-Feedback](#sound-feedback))
 
 ---
 
 ## Installation
-1. **Download:**
-   - Lade die [ZIP-Datei](https://github.com/reaperhammer/micmute/releases) herunter
-   - Entpacke die ZIP-Datei
-   - Kopiere das micmute-Verzeichnis nach **`C:\`**
 
-2. **Icons bereitstellen:**
-   - Stelle sicher, dass die Dateien **`mic_on.ico`** und **`mic_off.ico`** im Verzeichnis **`C:\micmute\`** vorhanden sind
-   - Du kannst eigene Icons erstellen oder kostenlose Icons von Websites wie IconArchive verwenden
+### Option A: Fertiges Release-Paket (Empfohlen)
+1. Lade `micmute.zip` von den [GitHub Releases](https://github.com/reaperhammer/micmute/releases) herunter.
+2. Entpacke das Archiv in einen beliebigen Ordner (z. B. `C:\MicMute`).
+3. Starte **`MicMute2.exe`**.
 
-3. **Kompilieren:**
-   - Öffne eine Eingabeaufforderung (CMD) und führe den folgenden Befehl aus, um den Code zu kompilieren:
-   ```
-   C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe /out:"C:\micmute\MicMute2.exe" /target:winexe /platform:anycpu /optimize /nologo "C:\micmute\MicMute.cs"
-   ```
-   - Dies erstellt die ausführbare Datei MicMute2.exe in **`C:\micmute\`**
-   - Verschiebe nun den Ordner an einen Ort deiner Wahl
-
-4. **Ausführen:**
-   - Starte **`MicMute2.exe`** aus **`C:\micmute\`**
-   - Das Tray-Icon erscheint in der Taskleiste und zeigt den Mikrofonzustand an
-   - Wird der Zustand nicht korrekt angezeigt, zum Beispiel grünes Icon aber das Mikrofon ist ausgeschaltet:
-     - Klicke mit der rechten Maustaste auf das Tray-Icon
-     - Wähle "Einstellungen"
-     - Setze einen Haken bei "Mikrofon beim Start auf Standardstatus setzen" und wähle den Standardwert aus
-   - Das Klick-Verhalten (Einfachklick oder Doppelklick) kann ebenfalls in den Einstellungen konfiguriert werden
-   - Die Sprache kann zwischen Deutsch und Englisch gewechselt werden
+### Option B: Selbst aus dem Quellcode kompilieren (Kein SDK nötig)
+1. Klone oder lade dieses Repository herunter.
+2. Starte **`buildme.bat`** per Doppelklick (verwendet den in Windows integrierten `.NET Framework` `csc.exe`-Compiler — kein Visual Studio oder `.NET SDK` nötig).
+3. Starte **`micmute\MicMute2.exe`**.
 
 > [!IMPORTANT]
-> **Anti-Cheat-sicher & Als Administrator ausführen**
-> MicMute 2 nutzt die native Windows Core Audio API, um das Mikrofon direkt auf Hardware- bzw. Betriebssystemebene stummzuschalten. Dadurch ist die Nutzung absolut sicher und es besteht **kein Risiko** für Banns durch aggressive Anti-Cheat-Systeme (wie Vanguard, Easy Anti-Cheat, BattlEye usw.), da keine Code- oder Fenster-Nachrichten (wie `WM_APPCOMMAND`) in das Spielfenster injiziert werden. Das Tool funktioniert dadurch auch perfekt und zuverlässig mit modernen Windows 11-Apps wie dem Windows-Audiorecorder.
+> **Anti-Cheat-Sicherheit & Ausführung als Administrator**
+> MicMute 2 nutzt die native Windows Core Audio API (WASAPI), um das Mikrofon auf Betriebssystemebene stummzuschalten. Dadurch besteht **kein Risiko** durch Anti-Cheat-Software (Vanguard, Easy Anti-Cheat, BattlEye usw.), da keinerlei Code oder Nachrichten in Spielfenster injiziert werden.
 >
-> Wenn Sie jedoch ein Spiel spielen, das mit Administratorrechten ausgeführt wird (was bei Spielen mit weitreichenden Anti-Cheat-Systemen wie *Naraka: Bladepoint* üblich ist), **müssen** Sie auch `MicMute2.exe` **als Administrator ausführen**. Dies liegt an der Windows **UIPI** (User Interface Privilege Isolation), die verhindert, dass Standardprogramme globale Hotkeys (`RegisterHotKey`) erfassen können, wenn ein Administrator-Fenster im Vordergrund aktiv ist. Keine Sorge: MicMute verwendet die Administratorrechte ausschließlich zum Registrieren des globalen Hotkeys und greift zu keinem Zeitpunkt auf Ihre Spieldateien oder Prozesse zu.
+> Wenn Sie jedoch ein Spiel spielen, das **als Administrator** ausgeführt wird (z. B. *Naraka: Bladepoint*), müssen Sie `MicMute2.exe` ebenfalls **als Administrator ausführen** (im Control Center erscheint dann das `ADMIN`-Abzeichen). Dies liegt an der Windows **UIPI** (User Interface Privilege Isolation), die verhindert, dass Standardprogramme globale Hotkeys (`RegisterHotKey`) empfangen, solange ein Administrator-Fenster im Vordergrund ist. Aktivieren Sie im Admin-Modus die Option **Mit Windows starten**, legt MicMute automatisch eine geplante Anmeldeaufgabe (`MicMute2_Autostart`) mit höchsten Rechten an.
 
 ---
 
-## Konfiguration
-### Einstellungen
-Rechtsklick auf das Tray-Icon → **Einstellungen** öffnet den Konfigurationsdialog:
+## Bedienung & Konfiguration
 
-- **Globaler Hotkey**: Aktiviere/Deaktiviere und definiere eine Tastenkombination
-- **Tray-Icon Klick-Verhalten**: Wähle zwischen Einfachklick oder Doppelklick
-- **Sprache**: Wähle zwischen Deutsch und Englisch
-- **Standard-Mikrofonstatus**: Lege fest, ob das Mikrofon beim Programmstart automatisch stumm oder aktiv sein soll
+### Control Center öffnen
+Alle Änderungen werden **sofort übernommen** — ohne umständlichen Speichern/Abbrechen-Dialog:
+- **Rechtsklick** auf das Tray-Icon → **Control Center öffnen...**
+- **Mittelklick** auf das Tray-Icon
+- **`MicMute2.exe`** erneut starten, während es bereits läuft (oder mit `MicMute2.exe --settings` aufrufen)
 
 ### Konfigurationsdatei
-Der Mikrofonzustand und alle Einstellungen werden in **`C:\micmute\MicMuteConfig.txt`** gespeichert.
+Alle Einstellungen sowie der letzte Mikrofonstatus werden automatisch in **`MicMuteConfig.txt`** im selben Verzeichnis wie `MicMute2.exe` gespeichert. Bestehende Konfigurationsdateien aus `v2.1.x` werden nahtlos übernommen.
 
 ---
 
 ## Sound-Feedback
 
-MicMute kann kurze Töne abspielen, wenn das Mikrofon stummgeschaltet oder aktiviert wird. Dies ist besonders nützlich für die Integration mit Tastatur-Firmware (z. B. wenn eine Taste auf dem Ziffernblock für Mute programmiert ist) — so erhalten Sie auch während des Spielens eine akustische Bestätigung.
+MicMute kann beim Stummschalten und Aktivieren kurze Audiosignale abspielen — ideal für Makro-Pads oder QMK/VIA-Tastaturen (z. B. mit einer Taste auf `F13`), um im Spiel eine sofortige akustische Bestätigung zu erhalten.
 
-### Voraussetzungen
-- `mic_on.wav` — wird abgespielt, wenn das Mikrofon aktiviert wird
-- `mic_off.wav` — wird abgespielt, wenn das Mikrofon stummgeschaltet wird
-- Beide Dateien müssen im selben Verzeichnis wie `MicMute2.exe` liegen
-- Format: 16-Bit PCM, 22.05 kHz oder 44.1 kHz Samplerate, Mono
-- Empfehlung: Halten Sie die Dateien kürzer als 2 Sekunden, um spürbare Verzögerungen zu vermeiden
+- Lege `mic_on.wav` (aktiviert) und `mic_off.wav` (stumm) in denselben Ordner wie `MicMute2.exe`.
+- Das Sound-Feedback lässt sich jederzeit im Control Center ein-/ausschalten und über **▶ Test** probehören.
+- **Format**: 16-Bit PCM `.wav` (z. B. 22.05 kHz, 24 kHz, 44.1 kHz oder 48 kHz, Mono oder Stereo, empfohlen unter 2 Sekunden).
+- **Lizenzhinweis zu den Beispiel-Audiodateien**: Die mitgelieferten Beispiel-WAVs wurden mit [Mistral Voxtral TTS](https://mistral.ai/news/voxtral) erstellt und stehen unter **CC BY-NC 4.0** (kostenlos für private und nicht-kommerzielle Open-Source-Nutzung; für kommerzielle Produkte bitte eigene WAV-Dateien verwenden).
 
-### Eigene Audiodateien erstellen
-Jedes TTS-Tool (Text-to-Speech) kann passende WAV-Dateien erstellen. Die enthaltenen Beispiel-Dateien wurden mit [Mistral Voxtral TTS](https://mistral.ai/news/voxtral) generiert. Beachten Sie, dass die Voxtral-TTS-Ausgabe unter der Lizenz **CC BY-NC 4.0** steht — kostenlos für die Nutzung in Open-Source-Projekten, erfordert jedoch eine kommerzielle Lizenz für kostenpflichtige Produkte.
+---
 
-### Hinweise
-- **Icons**: Stelle sicher, dass `mic_on.ico` und `mic_off.ico` im Verzeichnis `C:\micmute\` vorhanden sind, da sie für das Tray-Icon benötigt werden
-- **Konfigurationsdatei**: Der Mikrofonzustand wird in **`C:\micmute\MicMuteConfig.txt`** gespeichert
-- **Sprachwechsel**: Die Sprache kann jederzeit in den Einstellungen geändert werden und wird sofort angewendet
+## Unterstützung
+
+Wenn dir dieses Projekt weiterhilft, kannst du die laufende Open-Source-Entwicklung von **Avici Labs NZ** optional auf Ko-fi unterstützen:
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Avici%20Labs%20NZ-F97316?style=flat-square&logo=ko-fi&logoColor=white&labelColor=0F172A)](https://ko-fi.com/avicilabs)
 
 ---
 
 ## Lizenz
-Dieses Projekt steht unter der GPL-3.0 Lizenz. Du kannst den Code frei verwenden, modifizieren und verteilen, solange die Lizenzbedingungen eingehalten werden.
+Der Quellcode dieses Projekts steht unter der **[MIT-Lizenz](LICENSE)** (die mitgelieferten Voxtral-TTS-Audiodateien stehen wie oben beschrieben unter **CC BY-NC 4.0**).

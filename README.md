@@ -1,101 +1,90 @@
 # MicMute 2
 
-**Version:** v2.1.2  
-**Last Updated:** 2026-05-24  
+**Version:** v2.2.0  
+**Last Updated:** 2026-12-26  
 **Authors:**  
-- AveYo (Original, no longer available on GitHub)  
-- rjcncpt (Improvements)  
-- reaperhammer (Core Audio integration for anti-cheat safety and audio feedback)
+- **AveYo** (Original concept, no longer available on GitHub)  
+- **rjcncpt** (Settings & hotkey improvements)  
+- **reaperhammer** (Core Audio WASAPI engine, Windows 11 Fluent Control Center GUI, 2-way Windows sync, and sound feedback)
 
-MicMute is a small Windows utility that allows you to quickly mute or unmute your microphone via a system tray icon. It displays the current microphone status (on/off) and stores the state in a configuration file.
+MicMute 2 is a lightweight (~113 KB), zero-dependency Windows system tray utility for instant, anti-cheat-safe microphone control. It features a modern **Windows 11 Fluent Control Center**, live 2-way synchronization with Windows Core Audio, configurable global hotkeys, and optional audio feedback cues.
 
-<img width="366" height="122" alt="image" src="https://github.com/user-attachments/assets/77b65a60-e687-4b6f-84f0-29c0e3754cc3" />
+<img width="366" height="122" alt="Tray Icon" src="https://github.com/user-attachments/assets/77b65a60-e687-4b6f-84f0-29c0e3754cc3" />
 
 ---
 
 ## Features
-- **System tray icon**: Indicates whether the microphone is enabled or muted
-- **Core Audio Integration**: Toggles the system microphone state directly via Windows Core Audio API (WASAPI) instead of injecting windows messages. 100% safe to use alongside aggressive anti-cheat systems. Works reliably with modern applications like the Windows 11 Sound Recorder.
-- **Flexible click behavior**: Choose between single-click or double-click to toggle the microphone
-- **Multi-language support**: German and English with live language switching in settings
-- **Global hotkey**: Application-wide control using a configurable key combination
-- **Default startup state**: Option to automatically set the microphone state when the program starts
-- **Automatic state persistence**: Microphone status and settings are stored in a configuration file
-- **Context menu**: Right-click for additional options (Mute/Unmute, Settings, Exit)
-- **Sound files**: Optional `mic_on.wav` / `mic_off.wav` in the exe directory enable audio feedback. See [Sound Feedback](#sound-feedback) for generation notes and licensing.
-
-<img width="440" height="518" alt="image" src="https://github.com/user-attachments/assets/78d92805-ecf9-4491-b75a-df901f668908" />
+- **Windows 11 Fluent Control Center & Themed Tray Menu**: Custom-rendered Dark, Light, and Auto-System theme UI with rounded cards, instant-apply pill switches, High-DPI scaling, and a **Live Microphone Hero Card** showing the active device and a real-time input level meter (active only while the window is open — 0% background CPU in the tray).
+- **Anti-Cheat Safe Core Audio (WASAPI) Integration**: Controls microphone endpoints directly at the OS audio layer instead of injecting `WM_APPCOMMAND` window messages — 100% safe alongside kernel anti-cheats and fully compatible with modern Windows 11 apps.
+- **Flexible Microphone Targeting**: Target the **Default Microphone (System + Communications)** together (keeping games and Discord/Teams in sync), **All Active Microphones** at once, or a **specific microphone**.
+- **Live 2-Way Windows Sync**: External mute changes (e.g., Windows `Win+Alt+K`, Sound Settings, headset mute buttons) and USB/Bluetooth device hotplug events automatically update MicMute's tray icon and Control Center in real time.
+- **Global Hotkey with Anti-Repeat & Conflict Detection**: Supports `F1`–`F24` (default `F13`) and `Ctrl` / `Shift` / `Alt` combinations using `MOD_NOREPEAT` so holding a key never rapid-toggles, with an inline warning if another app already owns the shortcut.
+- **Sound Feedback Toggle & Preview**: Optional `mic_on.wav` / `mic_off.wav` audio cues with an in-app toggle switch and **▶ Test** preview button (never plays unsolicited audio on app startup).
+- **Start with Windows & Single-Instance Wake**: Optional logon autostart (uses `HKCU\...\Run` in standard mode, or an elevated Scheduled Task when running as Administrator so UIPI hotkeys work right after boot). Launching `MicMute2.exe` while already running opens the Control Center instead of spawning duplicate icons.
+- **Flexible Tray Click & Bilingual UI**: Single-click or double-click tray toggling (middle-click opens the Control Center) and instant live switching between **English** and **German**.
 
 ---
 
 ## Requirements
-- Windows (tested on Windows 11 25H2)
-- .NET Framework 4.0 or higher
-- Two icon files: `mic_on.ico` and `mic_off.ico` (must be located in the same directory as the executable)
-- Optional: `mic_on.wav` and `mic_off.wav` for audio feedback (see [Sound Feedback](#sound-feedback))
+- Windows 10 or Windows 11 (tested on Windows 11 25H2; compatible with Windows 7+)
+- Built-in .NET Framework 4.x (pre-installed on Windows 10/11 — no `.NET SDK` or runtime download needed)
+- Optional alongside `MicMute2.exe`:
+  - `mic_on.ico` and `mic_off.ico` (multi-resolution tray icons; built-in vector fallback icons are generated automatically if missing)
+  - `mic_on.wav` and `mic_off.wav` for audible mute/unmute confirmation (see [Sound Feedback](#sound-feedback))
 
 ---
 
 ## Installation
-1. **Download**
-   - Download the [ZIP file](https://github.com/reaperhammer/micmute/releases)
-   - Extract the archive to C:\micmute (or any path of your choosing)
-   - Run **`buildme.bat`** to generate the exe file
-   - 
 
-2. **Run**
-   - Start **`MicMute2.exe`** from **`C:\micmute\micmute\MicMute2.exe`**
-   - The tray icon will appear in the taskbar and display the microphone state
-   - If the status is incorrect (e.g., green icon but microphone is muted):
-     - Right-click the tray icon
-     - Select **Settings**
-     - Enable **Set microphone to default state on startup** and choose the desired default state
-   - Click behavior (single-click or double-click) can also be configured in settings
-   - Language can be switched between English and German
+### Option A: Pre-built Release (Recommended)
+1. Download `micmute.zip` from [GitHub Releases](https://github.com/reaperhammer/micmute/releases).
+2. Extract the folder anywhere (e.g., `C:\MicMute`).
+3. Run **`MicMute2.exe`**.
+
+### Option B: Build from Source (Zero SDK Required)
+1. Clone or download this repository.
+2. Double-click **`buildme.bat`** (uses the built-in Windows `.NET Framework` `csc.exe` compiler — no Visual Studio or `.NET SDK` required).
+3. Run **`micmute\MicMute2.exe`**.
 
 > [!IMPORTANT]
-> **Anti-Cheat Safe & Running as Administrator**
-> MicMute 2 uses the native Windows Core Audio API to mute/unmute your microphone at the hardware/OS level. This means it is 100% safe to use alongside aggressive anti-cheat software (like Vanguard, Easy Anti-Cheat, BattlEye, etc.) and will not trigger any bans since it never injects code or window messages (like `WM_APPCOMMAND`) into game windows. It also ensures 100% compatibility with modern applications like the Windows 11 Sound Recorder.
+> **Anti-Cheat Safety & Running as Administrator**
+> MicMute 2 uses the native Windows Core Audio API (WASAPI) to mute/unmute your microphone at the OS endpoint level. It is 100% safe to use alongside kernel anti-cheat software (Vanguard, Easy Anti-Cheat, BattlEye, etc.) because it never hooks processes or sends synthetic window messages to games.
 >
-> However, if you are playing a game that runs as Administrator (which is common for games with high-privilege anti-cheats, e.g. *Naraka: Bladepoint*), you **must** run `MicMute2.exe` as **Administrator** as well. This is due to Windows **UIPI** (User Interface Privilege Isolation), which prevents standard applications from detecting global hotkeys (`RegisterHotKey`) while a high-privilege window is active. Rest assured, MicMute only uses Administrator rights to register the global hotkey and does not touch or interact with your game files/processes in any way.
-
+> However, if you play a game that runs **as Administrator** (common for titles like *Naraka: Bladepoint*), you must also run `MicMute2.exe` **as Administrator** (an `ADMIN` badge will appear in the Control Center header). This is due to Windows **UIPI** (User Interface Privilege Isolation), which blocks standard-privilege apps from receiving global hotkeys (`RegisterHotKey`) while an elevated game window has focus. When **Start with Windows** is toggled on while elevated, MicMute automatically creates an elevated logon Scheduled Task (`MicMute2_Autostart`) so you don't have to approve UAC prompts on every boot.
 
 ---
 
-## Configuration
-### Settings
-Right-click the tray icon → **Settings** opens the configuration dialog:
+## Usage & Configuration
 
-- **Global Hotkey**: Enable/disable and define a key combination
-- **Tray Icon Click Behavior**: Choose between single-click or double-click
-- **Language**: Choose between English and German
-- **Default Microphone State**: Set whether the microphone should automatically be muted or active on program startup
+### Opening the Control Center
+Every setting applies **instantly** — there is no modal Save/Cancel dialog:
+- **Right-click** the tray icon → **Open Control Center...**
+- **Middle-click** the tray icon
+- Run **`MicMute2.exe`** again while it is already running (or launch `MicMute2.exe --settings`)
 
 ### Configuration File
-The microphone state and all settings are stored in **`C:\micmute\MicMuteConfig.txt`**.
+All settings and the last known mute state are saved automatically in **`MicMuteConfig.txt`** in the same directory as `MicMute2.exe`. Existing `v2.1.x` config files upgrade automatically.
 
 ---
 
 ## Sound Feedback
 
-MicMute can play short audio cues when the microphone is muted or unmuted. This is useful for keyboard firmware integration (e.g., programming a numpad key to trigger mic mute) — you get audible confirmation even while gaming.
+MicMute can play short audio cues when muting or unmuting — ideal for macro pads or QMK/VIA custom keyboard layers (such as mapping a numpad key to `F13`) so you get instant audible confirmation in-game.
 
-### Requirements
-- `mic_on.wav` — plays when microphone is unmuted
-- `mic_off.wav` — plays when microphone is muted
-- Both files must be in the same directory as `MicMute2.exe`
-- Format: 16-bit PCM, 22.05 kHz or 44.1 kHz sample rate, mono
-- Length: keep files under 2 seconds to avoid noticeable delay
+- Place `mic_on.wav` (unmuted) and `mic_off.wav` (muted) in the same folder as `MicMute2.exe`.
+- Toggle **Sound feedback (WAV cues)** on or off anytime in the Control Center, or click **▶ Test** to preview.
+- **Format**: Standard 16-bit PCM `.wav` (e.g., 22.05 kHz, 24 kHz, 44.1 kHz, or 48 kHz, mono or stereo, recommended under 2 seconds).
+- **Sample Audio Licensing**: The bundled sample `.wav` cues were generated with [Mistral Voxtral TTS](https://mistral.ai/news/voxtral), whose output is licensed under **CC BY-NC 4.0** (free for personal and non-commercial open-source use; replace with your own WAV files for commercial products).
 
-### Generating your own audio files
-Any TTS tool can generate suitable WAV files. The included samples were generated with [Mistral Voxtral TTS](https://mistral.ai/news/voxtral). Note that Voxtral TTS output is licensed under **CC BY-NC 4.0** — free for open-source use, but requires a commercial license for paid products.
+---
 
-### Notes
-- **Icons**: Ensure `mic_on.ico` and `mic_off.ico` are present in `C:\micmute\micmute`, as they are required for the tray icon
-- **Configuration file**: The microphone state is stored in **`C:\micmute\micmute\MicMuteConfig.txt`**
-- **Language switching**: The language can be changed at any time in settings and is applied immediately
+## Support
+
+If this project saved you time, you can optionally support ongoing open-source work by **Avici Labs NZ** on Ko-fi:
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Avici%20Labs%20NZ-F97316?style=flat-square&logo=ko-fi&logoColor=white&labelColor=0F172A)](https://ko-fi.com/avicilabs)
 
 ---
 
 ## License
-This project is licensed under the GPL-3.0 license. You are free to use, modify, and distribute the code as long as the license terms are respected.
+The source code of this project is licensed under the **[MIT License](LICENSE)** ( bundled Voxtral TTS `.wav` audio samples are **CC BY-NC 4.0** as noted above).

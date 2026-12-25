@@ -1,4 +1,4 @@
-name: Create Micmute Release ZIP
+name: Build and Release MicMute
 
 on:
   push:
@@ -6,35 +6,53 @@ on:
       - main
     paths:
       - 'micmute/**'
+      - 'buildme.bat'
   workflow_dispatch:
 
 jobs:
   create-release:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     permissions:
       contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Check if micmute directory exists
-        run: |
-          if [ ! -d "micmute" ]; then
-            echo "Error: Directory micmute does not exist"
-            exit 1
-          fi
-
       - name: Extract version from MicMute.cs
         id: version
+        shell: pwsh
         run: |
-          VERSION=$(grep 'private const string Version' micmute/MicMute.cs | sed 's/.*Version = "\(.*\)";/\1/')
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          $match = Select-String -Path "micmute/MicMute.cs" -Pattern 'private const string Version\s*=\s*"([^"]+)"'
+          if (-not $match) {
+            Write-Error "Could not extract Version from micmute/MicMute.cs"
+            exit 1
+          }
+          $ver = $match.Matches[0].Groups[1].Value
+          Write-Host "Detected version: $ver"
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
-      - name: Create ZIP archive
+      - name: Build MicMute2.exe
+        shell: cmd
+        run: buildme.bat --no-pause
+
+      - name: Stage and package release ZIP
+        shell: pwsh
         run: |
-          zip -r micmute.zip micmute
+          $stage = "release_stage"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "micmute/MicMute2.exe" $stage
+          Copy-Item "micmute/mic_on.ico" $stage
+          Copy-Item "micmute/mic_off.ico" $stage
+          Copy-Item "micmute/mic_on.wav" $stage
+          Copy-Item "micmute/mic_off.wav" $stage
+          Copy-Item "micmute/MicMute.cs" $stage
+          Copy-Item "buildme.bat" $stage
+          Copy-Item "README.md" $stage
+          Copy-Item "README (De).md" $stage
+          Copy-Item "LICENSE" $stage
+          Compress-Archive -Path "$stage/*" -DestinationPath "micmute.zip" -Force
 
-      - name: Create Release
+      - name: Create GitHub Release
         id: create_release
         uses: softprops/action-gh-release@v2
         with:

@@ -1,0 +1,14 @@
+# Compiled binaries
+micmute/MicMute2.exe
+MicMute2.exe
+IconConverter.exe
+*.pdb
+
+# Local runtime configuration
+micmute/MicMuteConfig.txt
+MicMuteConfig.txt
+
+# Release staging & archives
+*.zip
+dist/
+release_stage/
