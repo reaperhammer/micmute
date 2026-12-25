@@ -2,10 +2,7 @@
 
 **Version:** v2.2.0  
 **Letzte Änderung:** 26.12.2026  
-**Autoren:**  
-- **AveYo** (Originalkonzept, nicht mehr auf GitHub verfügbar)  
-- **rjcncpt** (Einstellungen & Hotkey-Verbesserungen)  
-- **reaperhammer** (Core Audio WASAPI-Engine, Windows 11 Fluent Control Center GUI, 2-Wege-Windows-Synchronisierung & Sound-Feedback)
+**Autor:** reaperhammer
 
 MicMute 2 ist ein extrem leichtgewichtiges (~113 KB) Windows-System-Tray-Tool ohne externe Abhängigkeiten, mit dem sich das Mikrofon blitzschnell und absolut Anti-Cheat-sicher stummschalten oder aktivieren lässt. Es bietet ein modernes **Windows 11 Fluent Control Center**, direkte 2-Wege-Synchronisierung mit Windows Core Audio, globale Hotkeys und optionales akustisches Feedback.
 
@@ -83,6 +80,14 @@ MicMute kann beim Stummschalten und Aktivieren kurze Audiosignale abspielen — 
 Wenn dir dieses Projekt weiterhilft, kannst du die laufende Open-Source-Entwicklung von **Avici Labs NZ** optional auf Ko-fi unterstützen:
 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Avici%20Labs%20NZ-F97316?style=flat-square&logo=ko-fi&logoColor=white&labelColor=0F172A)](https://ko-fi.com/avicilabs)
+
+---
+
+## Danksagung & Referenzen
+
+MicMute 2 entstand ursprünglich als Fork von **[rjcncpt/micmute](https://github.com/rjcncpt/micmute)** von René Jansen (Einstellungs-UI und globale Hotkey-Unterstützung), das wiederum auf dem ursprünglichen MicMute-Konzept von **AveYo** basiert (nicht mehr auf GitHub verfügbar).
+
+Inzwischen hat sich das Projekt zu einem eigenständigen Windows Core Audio (WASAPI)-Tool mit Windows-11-Fluent-Control-Center, 2-Wege-Synchronisierung, Live-Eingangspegelanzeige und Sound-Feedback weiterentwickelt. Vielen Dank an **rjcncpt** und **AveYo** für die ursprüngliche Idee und Grundlage.
 
 ---
 

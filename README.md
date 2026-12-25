@@ -2,10 +2,7 @@
 
 **Version:** v2.2.0  
 **Last Updated:** 2026-12-26  
-**Authors:**  
-- **AveYo** (Original concept, no longer available on GitHub)  
-- **rjcncpt** (Settings & hotkey improvements)  
-- **reaperhammer** (Core Audio WASAPI engine, Windows 11 Fluent Control Center GUI, 2-way Windows sync, and sound feedback)
+**Author:** reaperhammer
 
 MicMute 2 is a lightweight (~113 KB), zero-dependency Windows system tray utility for instant, anti-cheat-safe microphone control. It features a modern **Windows 11 Fluent Control Center**, live 2-way synchronization with Windows Core Audio, configurable global hotkeys, and optional audio feedback cues.
 
@@ -86,5 +83,13 @@ If this project saved you time, you can optionally support ongoing open-source w
 
 ---
 
+## Acknowledgements & References
+
+MicMute 2 originally started as a fork of **[rjcncpt/micmute](https://github.com/rjcncpt/micmute)** by René Jansen (who added the settings UI and global hotkey support), which itself built on the original MicMute concept by **AveYo** (no longer available on GitHub).
+
+It has since evolved into a standalone Windows Core Audio (WASAPI) utility with a Windows 11 Fluent Control Center, 2-way OS synchronization, live input metering, and sound feedback. Many thanks to both **rjcncpt** and **AveYo** for the original inspiration and foundation.
+
+---
+
 ## License
-The source code of this project is licensed under the **[MIT License](LICENSE)** ( bundled Voxtral TTS `.wav` audio samples are **CC BY-NC 4.0** as noted above).
+The source code of this project is licensed under the **[MIT License](LICENSE)** (bundled Voxtral TTS `.wav` audio samples are **CC BY-NC 4.0** as noted above).
